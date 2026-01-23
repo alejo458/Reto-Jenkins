@@ -10,25 +10,25 @@ import static org.junit.jupiter.api.Assertions.*;
 public class GetUsersTest {
 
     @Test
-    public void obtenerListaUsuariosPagina2() {
+public void obtenerListaUsuariosPagina2() {
 
-        RestAssured.baseURI = "https://dummyjson.com";
+    RestAssured.baseURI = "https://dummyjson.com";
 
-        Response response =
-                RestAssured
-                        .given()
+    Response response =
+            RestAssured
+                    .given()
                         .accept(ContentType.JSON)
-                        .when()
+                    .when()
                         .get("/users?limit=10&skip=10")
-                        .then()
+                    .then()
+                        .log().ifValidationFails()
                         .statusCode(200)
-                        .log().all()
                         .extract()
                         .response();
 
-        int total = response.jsonPath().getInt("total");
-        assertTrue(total > 0);
+    int total = response.jsonPath().getInt("total");
+    assertTrue(total > 0, "El total de usuarios debe ser mayor a 0");
 
-        System.out.println("Respuesta OK - Usuarios obtenidos");
+    System.out.println("Respuesta OK - Usuarios obtenidos");
     }
 }
