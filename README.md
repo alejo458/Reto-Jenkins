@@ -7,7 +7,7 @@ Para garantizar la ejecución en Jenkins se utilizó un endpoint público altern
 - Java
 - Maven
 - RestAssured
-- Jenkins
+- Jenkinss
 
 ### Ejecución
 ```bash
